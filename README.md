@@ -46,4 +46,4 @@ A estrutura do banco de dados foi desenhada para garantir a integridade dos dado
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/SEU_USUARIO/RIDXXXXX_Desafio01.git](https://github.com/SEU_USUARIO/RIDXXXXX_Desafio01.git)
+   git clone [https://github.com/DeysonSantana/121673_Desafio_06_DNC.git](https://github.com/DeysonSantana/121673_Desafio_06_DNC.git)
