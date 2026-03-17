@@ -1,33 +1,33 @@
 # DNCommerce - Gerenciamento de Estoque e Vendas 🚀
 
-Este projeto é uma solução de back-end desenvolvida para a **DNCommerce**, uma loja online de produtos de beleza. O sistema permite o cadastro de produtos, gestão de clientes e o registro de vendas com atualização automática de estoque.
+Este projeto é uma solução de back-end robusta desenvolvida para a **DNCommerce**, focada em um sistema de gerenciamento de estoque e pedidos para produtos de beleza. Esta versão foi totalmente refatorada para garantir a integração real entre a API e a modelagem de dados via Sequelize, operando sobre um banco de dados relacional sem o uso de dados simulados.
 
-> **Status do Projeto:** Finalizado (Desafio 01)
+> **Status do Projeto:** Finalizado (Desafio 06 - Versão Refatorada para Reentrega)
 
 ---
 
 ## 📊 Modelagem de Dados (MER)
 
-A estrutura do banco de dados foi desenhada para garantir a integridade dos dados e o histórico de preços das vendas. Abaixo está o diagrama de Entidade-Relacionamento:
+A estrutura do banco de dados foi desenhada para garantir a integridade referencial e o controle rigoroso de fluxo (Pedido -> Venda -> Estoque).
 
-![Diagrama do Banco de Dados](./mer_diagrama.png) 
-*(Dica: Salve a imagem do dbdiagram.io com o nome 'mer_diagrama.png' na mesma pasta deste arquivo)*
+![Diagrama do Banco de Dados](./diagrama.png) 
 
 ### Entidades principais:
-* **Produtos:** Armazena informações do catálogo.
-* **Estoque:** Controla a disponibilidade física (relação 1:1 com produtos).
-* **Clientes:** Cadastro de compradores.
-* **Vendas:** Registro do cabeçalho da transação.
-* **Itens_Venda:** Tabela intermediária que permite múltiplos produtos por venda (N:N).
+* **Clientes:** Cadastro de compradores e seus dados básicos.
+* **Produtos:** Gerenciamento do catálogo de itens de beleza.
+* **Estoque:** Controle de saldo físico vinculado de forma única (1:1) ao produto.
+* **Pedidos:** Registro da intenção de compra e status (Pendente/Finalizado), atendendo ao requisito de separação de entidades do desafio.
+* **Vendas:** Registro da concretização financeira da transação vinculada a um pedido.
+* **Itens_Venda:** Tabela intermediária que permite múltiplos produtos por venda (N:N), preservando o preço histórico no momento da compra.
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-* **Node.js** (Ambiente de execução)
-* **Express** (Framework para API)
-* **Sequelize** (ORM para manipulação do banco de dados)
-* **MySQL/SQLite** (Banco de dados relacional)
+* **Node.js**: Ambiente de execução javascript.
+* **Express**: Framework para construção de rotas e middlewares.
+* **Sequelize**: ORM para manipulação do banco de dados através de objetos JavaScript.
+* **SQLite**: Banco de dados relacional para persistência local rápida e eficiente.
 
 ---
 
@@ -35,10 +35,9 @@ A estrutura do banco de dados foi desenhada para garantir a integridade dos dado
 
 | Método | Rota | Descrição | Status Code |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/produtos` | Cadastra um novo produto | 201 Created |
-| `GET` | `/produtos` | Lista todos os produtos | 200 OK |
-| `GET` | `/produtos/:id` | Busca detalhe de um produto | 200 OK |
-| `POST` | `/vendas` | Registra uma venda e abate estoque | 201 Created |
+| `POST` | `/produtos` | Cadastra um produto e inicializa seu estoque no banco real. | 201 Created |
+| `GET` | `/produtos` | Lista todos os produtos consultando a tabela do banco. | 200 OK |
+| `POST` | `/vendas` | Gera um Pedido, registra a Venda e abate o estoque real via transação. | 201 Created |
 
 ---
 

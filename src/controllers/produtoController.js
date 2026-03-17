@@ -1,27 +1,34 @@
-// Aqui simularemos o uso de um Model (substitua pela lógica do seu Banco de Dados/ORM)
+const Produto = require('../models/Produto');
+const Estoque = require('../models/Estoque');
+
 exports.criarProduto = async (req, res) => {
     try {
-        const { nome_produto, preco_unitario, categoria } = req.body;
+        const { nome_produto, preco_unitario, categoria, quantidade_inicial } = req.body;
 
-        // Validação básica (Critério de Resposta da API)
-        if (!nome_produto || !preco_unitario) {
-            return res.status(400).json({ erro: "Nome e preço são obrigatórios." });
-        }
+        // Cria o produto no banco
+        const novoProduto = await Produto.create({ 
+            nome_produto, 
+            preco_unitario, 
+            categoria 
+        });
 
-        // Simulação de salvamento
-        const novoProduto = { id: Math.floor(Math.random() * 100), nome_produto, preco_unitario, categoria };
+        // Integração Automática: Cria o registro de estoque para esse produto
+        await Estoque.create({
+            id_produto: novoProduto.id_produto,
+            quantidade_atual: quantidade_inicial || 0
+        });
 
         return res.status(201).json(novoProduto);
     } catch (error) {
-        return res.status(500).json({ erro: "Erro interno ao cadastrar produto." });
+        return res.status(400).json({ erro: "Erro ao criar produto: " + error.message });
     }
 };
 
-exports.listarProdutos = (req, res) => {
-    // Simulação de retorno de banco de dados
-    const produtos = [
-        { id: 1, nome_produto: "Batom", preco_unitario: 25.90 },
-        { id: 2, nome_produto: "Base Facial", preco_unitario: 45.00 }
-    ];
-    res.status(200).json(produtos);
+exports.listarProdutos = async (req, res) => {
+    try {
+        const produtos = await Produto.findAll({ include: Estoque });
+        return res.status(200).json(produtos);
+    } catch (error) {
+        return res.status(500).json({ erro: error.message });
+    }
 };
