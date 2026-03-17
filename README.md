@@ -10,7 +10,7 @@ Este projeto é uma solução de back-end robusta desenvolvida para a **DNCommer
 
 A estrutura do banco de dados foi desenhada para garantir a integridade referencial e o controle rigoroso de fluxo (Pedido -> Venda -> Estoque).
 
-![Diagrama do Banco de Dados](./diagrama.png) 
+![Diagrama do Banco de Dados](mer_diagrama.png) 
 
 ### Entidades principais:
 * **Clientes:** Cadastro de compradores e seus dados básicos.
